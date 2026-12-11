@@ -1,0 +1,18 @@
+{
+	"model": {
+		"type": "minecraft:select",
+		"property": "minecraft:component",
+		"component": "minecraft:painting/variant",
+		"cases": [
+			{
+				"when": "custom_paintings:temple_1",
+				"model": { "type": "minecraft:model", "model": "custom_paintings:item/temple_1" }
+			},
+			{
+				"when": "custom_paintings:temple_2",
+				"model": { "type": "minecraft:model", "model": "custom_paintings:item/temple_2" }
+			}
+		],
+		"fallback": { "type": "minecraft:model", "model": "minecraft:item/painting" }
+	}
+}

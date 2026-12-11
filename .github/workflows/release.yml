@@ -1,0 +1,30 @@
+name: Release
+
+# Push a version tag (git tag v1.0.0 && git push origin v1.0.0) to publish a GitHub Release with each pack zipped.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that the JSON files parse
+        run: find . \( -name '*.json' -o -name '*.mcmeta' \) -not -path './.git/*' -print0 | xargs -0 -n1 jq empty
+
+      - name: Zip each pack
+        run: |
+          mkdir dist
+          for dir in */datapack */resourcepack; do
+            (cd "$dir" && zip -r "$GITHUB_WORKSPACE/dist/${dir%/*}-${dir#*/}-$GITHUB_REF_NAME.zip" . -x '*.DS_Store')
+          done
+
+      - name: Publish the GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --verify-tag --title "Datapacks $GITHUB_REF_NAME" --generate-notes
