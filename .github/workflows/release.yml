@@ -6,7 +6,7 @@ name: Release
 on:
   push:
     branches: [main]
-    paths: ['*/datapack/**', '*/resourcepack/**']
+    paths: ['*/datapack/**', '*/resourcepack/**', '*/vanillatweaks/**']
   workflow_dispatch:
 
 permissions:
@@ -36,7 +36,7 @@ jobs:
       - name: Zip each pack
         run: |
           mkdir dist
-          for dir in */datapack */resourcepack; do
+          for dir in */datapack */resourcepack */vanillatweaks; do # vanillatweaks: optional add-on pack
             (cd "$dir" && zip -r "$GITHUB_WORKSPACE/dist/${dir%/*}-${dir#*/}-$VERSION.zip" . -x '*.DS_Store')
           done
 

@@ -1,0 +1,13 @@
+{
+  "pack": {
+    "description": "Painting icons: Vanilla Tweaks + Custom Paintings",
+    "min_format": [
+      97,
+      1
+    ],
+    "max_format": [
+      104,
+      0
+    ]
+  }
+}

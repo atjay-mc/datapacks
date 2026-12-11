@@ -34,10 +34,20 @@ For a painting called `sunset` that is 2 blocks wide and 1 block tall:
 4. Give the item its own icon:
    - Draw a 16x16 pixel-art icon (a small framed version of the picture, see `temple_1.png` there) and save it as `resourcepack/assets/custom_paintings/textures/item/sunset.png`.
    - Copy `resourcepack/assets/custom_paintings/models/item/temple_1.json` to `sunset.json` next to it, and change `temple_1` to `sunset` inside.
-   - Add a case for `custom_paintings:sunset` to `resourcepack/assets/minecraft/items/painting.json`, like the others.
+   - Add a case for `custom_paintings:sunset` to `resourcepack/assets/minecraft/items/painting.json`, like the others, and the same case to `vanillatweaks/assets/minecraft/items/painting.json`.
 
 ## Item icons
 
 A painting item that holds one of these paintings (from the creative inventory or `/give`) shows a small pixel-art version of it, in your inventory and in your hand. A plain painting looks as usual.
 
-**With other packs that change painting icons** (for example Vanilla Tweaks' Unique Painting Items): both replace `assets/minecraft/items/painting.json`, and Minecraft only uses the one from the pack higher in the list. To have both, make a third pack above them whose `painting.json` lists the `cases` of both.
+## Using it with Vanilla Tweaks
+
+Only if your Vanilla Tweaks pack includes **Unique Painting Items**: it and this pack change the same file, so on their own only one set of icons shows. To get both:
+
+1. Download `custom-paintings-vanillatweaks-<version>.zip` from the [Releases page](https://github.com/atjay-mc/datapacks/releases), as well as the usual two.
+2. Put it in your resource packs folder.
+3. In **Options > Resource Packs**, turn it on and move it **above** both Custom Paintings and Vanilla Tweaks.
+
+Without Vanilla Tweaks, don't use it: vanilla paintings would show a purple and black icon.
+
+(For maintainers: `vanillatweaks/assets/minecraft/items/painting.json` is the list of cases from Unique Painting Items for 26.3 plus ours, with none of their artwork. Add new paintings there too, and update it when Vanilla Tweaks adds paintings.)
