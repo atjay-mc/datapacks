@@ -24,18 +24,20 @@ For a painting called `sunset` that is 2 blocks wide and 1 block tall:
    	"asset_id": "custom_paintings:sunset",
    	"width": 2,
    	"height": 1,
-   	"title": { "text": "Sunset" },
-   	"author": { "text": "1atharvad" }
+   	"title": { "text": "Sunset", "color": "yellow" },
+   	"author": { "text": "atjay22", "color": "gray" }
    }
    ```
 
    `width` and `height` are in blocks, from 1 to 16.
 3. Add `"custom_paintings:sunset"` to the `values` list in `datapack/data/minecraft/tags/painting_variant/placeable.json`.
 4. Give the item its own icon:
-   - Save the icon layer as `resourcepack/assets/custom_paintings/textures/item/sunset.png`: a 64x64 transparent image with a small version of the picture in the rectangle 44 wide and 32 tall, 12 from the left and 20 from the top. That is the canvas of the normal painting item, which is drawn underneath.
+   - Draw a 16x16 pixel-art icon (a small framed version of the picture, see `temple_1.png` there) and save it as `resourcepack/assets/custom_paintings/textures/item/sunset.png`.
    - Copy `resourcepack/assets/custom_paintings/models/item/temple_1.json` to `sunset.json` next to it, and change `temple_1` to `sunset` inside.
    - Add a case for `custom_paintings:sunset` to `resourcepack/assets/minecraft/items/painting.json`, like the others.
 
 ## Item icons
 
-A painting item that holds one of these paintings (from the creative inventory or `/give`) looks like the normal painting item with that picture on its canvas, in your inventory and in your hand. A plain painting looks as usual.
+A painting item that holds one of these paintings (from the creative inventory or `/give`) shows a small pixel-art version of it, in your inventory and in your hand. A plain painting looks as usual.
+
+**With other packs that change painting icons** (for example Vanilla Tweaks' Unique Painting Items): both replace `assets/minecraft/items/painting.json`, and Minecraft only uses the one from the pack higher in the list. To have both, make a third pack above them whose `painting.json` lists the `cases` of both.

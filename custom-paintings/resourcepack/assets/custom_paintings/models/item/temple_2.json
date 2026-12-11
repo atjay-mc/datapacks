@@ -1,4 +1,4 @@
 {
 	"parent": "minecraft:item/generated",
-	"textures": { "layer0": "minecraft:item/painting", "layer1": "custom_paintings:item/temple_2" }
+	"textures": { "layer0": "custom_paintings:item/temple_2" }
 }
