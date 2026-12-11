@@ -8,11 +8,7 @@ It has two parts, and you need both:
 
 ## Install
 
-Download both zips from the [Releases page](https://github.com/atjay-mc/datapacks/releases). Don't unzip them.
-
-1. Put `custom-paintings-datapack-<version>.zip` in your world's `datapacks` folder. On a server, that is the server world's folder.
-2. Put `custom-paintings-resourcepack-<version>.zip` in your `resourcepacks` folder and turn it on in **Options > Resource Packs**.
-3. Restart the world. Painting variants are only loaded when a world starts, so `/reload` is not enough.
+Follow [How to add a pack to your game](../README.md#how-to-add-a-pack-to-your-game), with `custom-paintings-datapack-<version>.zip` and `custom-paintings-resourcepack-<version>.zip`. Painting variants are only loaded when a world starts, so `/reload` is not enough.
 
 Place a painting item as usual: the new ones are picked at random along with the vanilla ones, whichever fits the space.
 
