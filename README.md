@@ -5,6 +5,7 @@ Datapacks for Minecraft. Each folder is one pack, with its own install steps. Do
 | Pack | What it does | Minecraft |
 |---|---|---|
 | [Custom Paintings](custom-paintings) | Adds new paintings. | 26.3, 26.4 |
+| [XP Bank](xp-bank) | Turns your XP into custom XP bottles with `/trigger xpbank`. | 26.4 |
 
 ## How to add a pack to your game
 
