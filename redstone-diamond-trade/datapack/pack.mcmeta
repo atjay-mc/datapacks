@@ -1,0 +1,7 @@
+{
+	"pack": {
+		"description": "Master Clerics trade 16 Blocks of Redstone for 1 Diamond",
+		"min_format": 121,
+		"max_format": 121
+	}
+}
