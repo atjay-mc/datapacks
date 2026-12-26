@@ -1,0 +1,39 @@
+name: Modrinth (Redstone Diamond Trade)
+
+# Publishes the Redstone Diamond Trade pack to Modrinth when its datapack folder changes on main.
+# Needs the repo secret MODRINTH_TOKEN and the repo variable MODRINTH_REDSTONE_ID (the Modrinth project ID).
+# Can also be run by hand from the Actions tab.
+on:
+  push:
+    branches: [main]
+    paths: ['redstone-diamond-trade/datapack/**']
+  workflow_dispatch:
+
+concurrency:
+  group: modrinth-redstone-diamond-trade
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that the JSON files parse
+        run: find redstone-diamond-trade -name '*.json' -o -name '*.mcmeta' | xargs -n1 jq empty
+
+      - name: Zip the pack
+        run: |
+          mkdir dist
+          (cd redstone-diamond-trade/datapack && zip -r "$GITHUB_WORKSPACE/dist/redstone-diamond-trade-1.0.${{ github.run_number }}.zip" . -x '*.DS_Store')
+
+      - name: Publish to Modrinth
+        uses: Kir-Antipov/mc-publish@v3.3
+        with:
+          modrinth-id: ${{ vars.MODRINTH_REDSTONE_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: dist/*.zip
+          name: Redstone Diamond Trade 1.0.${{ github.run_number }}
+          version: 1.0.${{ github.run_number }}
+          version-type: beta
+          loaders: datapack
+          game-versions: '26.3'
