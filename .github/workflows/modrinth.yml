@@ -1,0 +1,83 @@
+name: Modrinth
+
+# Publishes every pack that changed on main to Modrinth. A pack is published only if its folder has a modrinth.json
+# with a non-empty "id" (the Modrinth project ID). A new pack needs no workflow change: add the folder, then modrinth.json.
+# Needs the repo secret MODRINTH_TOKEN. Run by hand from the Actions tab to publish every pack.
+#
+# <pack>/modrinth.json: { "id": "<project id>", "name": "<title>", "game_versions": ["26.4"], "version_type": "beta" }
+on:
+  push:
+    branches: [main]
+    paths: ['*/datapack/**']
+  workflow_dispatch:
+
+concurrency:
+  group: modrinth
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      packs: ${{ steps.find.outputs.packs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Find the packs to publish
+        id: find
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          packs=()
+          for cfg in */modrinth.json; do
+            pack=${cfg%%/*}
+            [ -n "$(jq -r '.id // empty' "$cfg")" ] || continue
+            # publish on a manual run, on a first push (no usable "before"), or when this pack's files changed
+            if [ "${{ github.event_name }}" = workflow_dispatch ] || ! git cat-file -e "$BEFORE" 2>/dev/null \
+              || ! git diff --quiet "$BEFORE" "$GITHUB_SHA" -- "$pack/datapack"; then
+              packs+=("$pack")
+            fi
+          done
+          echo "packs=$(printf '%s\n' "${packs[@]}" | jq -R . | jq -sc 'map(select(. != ""))')" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: detect
+    if: needs.detect.outputs.packs != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        pack: ${{ fromJson(needs.detect.outputs.packs) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read modrinth.json and zip the pack
+        id: pack
+        run: |
+          cfg=${{ matrix.pack }}/modrinth.json
+          jq empty "${{ matrix.pack }}/datapack/pack.mcmeta"
+          version=1.0.${{ github.run_number }}
+          mkdir dist
+          (cd "${{ matrix.pack }}/datapack" && zip -r "$GITHUB_WORKSPACE/dist/${{ matrix.pack }}-$version.zip" . -x '*.DS_Store')
+          {
+            echo "id=$(jq -r .id "$cfg")"
+            echo "name=$(jq -r '.name // empty' "$cfg")"
+            echo "version=$version"
+            echo "type=$(jq -r '.version_type // "beta"' "$cfg")"
+            echo "game_versions<<EOF"
+            jq -r '.game_versions[]' "$cfg"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Publish to Modrinth
+        uses: Kir-Antipov/mc-publish@v3.3
+        with:
+          modrinth-id: ${{ steps.pack.outputs.id }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: dist/*.zip
+          name: ${{ steps.pack.outputs.name }} ${{ steps.pack.outputs.version }}
+          version: ${{ steps.pack.outputs.version }}
+          version-type: ${{ steps.pack.outputs.type }}
+          loaders: datapack
+          game-versions: ${{ steps.pack.outputs.game_versions }}
